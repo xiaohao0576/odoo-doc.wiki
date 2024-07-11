@@ -14,4 +14,6 @@ Odoo的报表动作提供了一个 `report_action`函数，调用此函数，可
 
 如果在生成报表之前，需要用户输入一些数据作为条件，可以先创建一个TransientModel,制作一个对话框，让用户填写数据，在用户点击确认后，使用用户输入的数据作为条件准备data。
 
+以上所有步骤，都可以在Sass版本的Odoo Online中实现，不需要本地化部署。
+
 可以参考此视频  https://youtu.be/3UJ8UfP48B4?si=2LcxNUZmensi4i1Q
