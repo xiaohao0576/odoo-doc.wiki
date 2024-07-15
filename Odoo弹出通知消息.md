@@ -11,3 +11,6 @@
 
 ## 搜索所有内置的客户端动作
 在源码的`*.js`文件中，搜索`registry.category("actions").add("`
+
+## 教学视频
+https://www.youtube.com/watch?v=naD0ybcE_pc
