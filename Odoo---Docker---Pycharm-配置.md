@@ -14,7 +14,7 @@ services:
     ports:
       - "8069:8069"
       - "2202:22"
-    command: sleep infinity
+    command: sshd -D
   db:
     image: postgres:15
     environment:
@@ -24,9 +24,16 @@ services:
 ```
 映射22端口，是为了让pycharm通过ssh远程连接到docker内远程开发和调试
 
-`command: sleep infinity`是让docker启动后一直保持运行
+`command: sshd -D`是让docker启动后一直保持运行
 
 使用`docker compose up -d`启动docker镜像
+
+```
+-D When this option is specified, sshd will not detach and does not become a daemon.  This allows easy monitoring of sshd.
+-f config_file
+   Specifies the name of the configuration file.  The default is /etc/ssh/sshd_config.  sshd refuses to start  if  there  is  no
+   configuration file.
+```
 
 # 安装openssh-server
 1. 使用命令 `docker exec -uroot -it odoo-web bash` 已root用户进入docker命令行
