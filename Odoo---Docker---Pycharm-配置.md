@@ -14,7 +14,7 @@ services:
     ports:
       - "8069:8069"
       - "2202:22"
-    command: sshd -D
+    command: sleep infinity
   db:
     image: postgres:15
     environment:
@@ -24,7 +24,7 @@ services:
 ```
 映射22端口，是为了让pycharm通过ssh远程连接到docker内远程开发和调试
 
-`command: sshd -D`是让docker启动后一直保持运行
+`command: sleep infinity`是让docker启动后一直保持运行
 
 使用`docker compose up -d`启动docker镜像
 
