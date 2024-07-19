@@ -41,6 +41,13 @@ services:
 1. 执行`apt install -y openssh-server`安装ssh server
 1. `/etc/init.d/ssh start`启动ssh server
 1. `/etc/init.d/ssh status` 查看ssh server运行状态
+1. `sshd -D`启动sshd服务，并保持在前台运行
+```
+-D When this option is specified, sshd will not detach and does not become a daemon.  This allows easy monitoring of sshd.
+-f config_file
+   Specifies the name of the configuration file.  The default is /etc/ssh/sshd_config.  sshd refuses to start  if  there  is  no
+   configuration file.
+```
 
 # 更改ssh服务器参数
 * ssh服务器配置文件`/etc/ssh/sshd_config`
