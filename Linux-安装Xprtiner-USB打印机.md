@@ -11,7 +11,7 @@
 2. `chmod 755 XP-80` 给文件可执行
 3. `sudo ./XP-80` 执行文件。
 4. 在浏览器打开  `http://localhost:631` ,用户名和密码是操作系统的用户名和密码
-5. 添加打印机， 可以参考这个视频： https://www.youtube.com/watch?v=d5sFmK-f1vw ,厂家选择 XP
+5. 添加打印机， 可以参考这个文档： [点击打开](https://www.xprintertech.com/80-receipt-printer-installation-on-centos)
 6. 测试打印
 7. 根据需求，可以把此打印机设置为默认打印机
 
