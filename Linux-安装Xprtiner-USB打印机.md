@@ -20,4 +20,15 @@ Ubuntu 22.04安装后一切正常，无论是从系统打印对话框，还是�
 
 参考文档链接： https://x-series-support.lightspeedhq.com/hc/en-us/articles/25533857174299-How-to-enable-or-disable-Google-Chrome-Print-Preview-on-PC
 
+## 常用的Chrome启动参数
+```
+--kiosk-printing
+--start-maximized
+--start-fullscreen
+--use-system-default-printer
+```
+https://peter.sh/experiments/chromium-command-line-switches/
+
+
+
 
