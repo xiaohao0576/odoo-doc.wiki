@@ -44,4 +44,4 @@ class account_journal(models.Model):
         return dashboard_data
 ```
 
-详情可以查看Odoo的会计企业源码
+这些函数使用了大量的SQL查询语句，可以查看Odoo的会计企业源码
