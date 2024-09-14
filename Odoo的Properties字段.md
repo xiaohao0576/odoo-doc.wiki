@@ -1,5 +1,7 @@
 从Odoo16开始，定义了一个Properties字段，可以在不增加数据库列的情况下，随意添加自定义字段，这些字段的值都存储在jsonb的数据类型中。
 
+在Odoo17版本中，列表已经支持显示Properties中定义的属性，也支持以Properties定义的属性为条件进行筛选和分组操作，基本和普通字段差别不大了。
+
 如果要使用Properties字段，还需要PropertiesDefinition字段搭配。
 
 PropertiesDefinition字段定义在父类型， Properties在子类型里面关联，举例说明。
