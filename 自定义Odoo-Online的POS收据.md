@@ -4,6 +4,9 @@ Odoo Online版本，不支持通过代码自定义POS的收据，但是可以通
 
 如果需要更多的定制，请可以把代码给Cursor AI，然后让AI帮忙修改
 
+注意： Tampermonkey在新版本的Chrome浏览器运行，需要打开开发者模式
+https://www.tampermonkey.net/faq.php#Q209
+
 ```javascript
 // ==UserScript==
 // @name         Odoo POS 收据自定义
