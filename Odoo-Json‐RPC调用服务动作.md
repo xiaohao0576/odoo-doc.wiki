@@ -3,6 +3,8 @@
 
 在调用时，需要传递的参数使用context字典传递，服务动作里面使用`env.context.get("key","")`获取参数值
 
+context字典里面 `"lang": "zh_CN"`，表示取出中文的资料
+
 此方式适用于Odoo SaaS版本
 
 ```bash
@@ -21,7 +23,7 @@ curl --location 'https://database_name.odoo.com/jsonrpc' \
             "ir.actions.server",    
             "run",                  
             [[1105]],
-            {"context": {"chat_id": "777766666"}}  
+            {"context": {"lang": "zh_CN","chat_id": "777766666"}}  
         ],
         "kwargs": {}
     },
