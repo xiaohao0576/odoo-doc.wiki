@@ -1,5 +1,6 @@
 使用json-rpc调用Odoo的服务器动作，获取返回的数据。
 在odoo服务器动作中，把返回的数据放到action里面，odoo会自动返回给客户端
+
 在调用时，需要传递的参数使用context字典传递，服务动作里面使用`env.context.get("key","")`获取参数值
 
 此方式适用于Odoo SaaS版本
