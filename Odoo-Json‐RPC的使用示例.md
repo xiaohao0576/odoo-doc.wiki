@@ -1,0 +1,26 @@
+使用json-rpc调用Odoo的服务器动作，获取返回的数据。
+在odoo服务器动作中，把返回的数据放到action里面，odoo会自动返回给客户端
+
+```bash
+curl --location 'https://database_name.odoo.com/jsonrpc' \
+--header 'Content-Type: application/json' \
+--data '{
+    "jsonrpc": "2.0",
+    "method": "call",
+    "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+            "database_name",  
+            6,              
+            "79a46api_key787dsfs",      
+            "ir.actions.server",    
+            "run",                  
+            [[1105]],
+            {"context": {"chat_id": "777766666"}}  
+        ],
+        "kwargs": {}
+    },
+    "id": 12121
+}'
+```
