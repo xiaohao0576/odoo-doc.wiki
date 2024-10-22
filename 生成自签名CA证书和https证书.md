@@ -36,3 +36,8 @@ echo "CA 根证书: ca.crt"
 echo "服务器私钥: server.key"
 echo "服务器证书: server.crt"
 ```
+
+## 导入自签名ca.crt证书到Linux Mint操作系统
+`sudo cp ca.crt /usr/local/share/ca-certificates/`
+
+`sudo update-ca-certificates`
