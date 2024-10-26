@@ -35,3 +35,9 @@
 
 ## 绑定静态IP
 如果有路由器控制权限，可以登录路由器，在DHCP设置中，把打印机的MAC地址和IP地址绑定，防止IP冲突
+
+## 发现的问题
+Epson TM-T82III可以ping通，但是无法打印，使用浏览器访问https的后台，最开始也会卡住没有任何反应，多试几次后，可以正常访问后台，ePOS打印也可以成功
+
+临时解决方法，使用curl模拟浏览器，每个几分钟去访问Epson的https后台
+`curl --connect-timeout 10 -s -k -u epson:android https://192.168.1.5/ > /tmp/epson01.html`
