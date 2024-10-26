@@ -34,6 +34,8 @@ Wants = network.target
 
 [Service]
 Type = simple
+Restart=always
+RestartSec=5s
 ExecStart = /usr/local/bin/frpc -c /etc/frp/frpc.toml
 
 [Install]
