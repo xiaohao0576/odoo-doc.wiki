@@ -57,3 +57,55 @@ sudo systemctl status frpc
 ```
 
 参考文档： https://gofrp.org/zh-cn/docs/setup/systemd/
+
+## 构建deb安装包
+```bash
+~/Downloads$ tree frpc_0.61.0
+frpc_0.61.0
+├── DEBIAN
+│   ├── control
+│   └── postinst
+├── etc
+│   ├── frp
+│   │   └── frpc.toml
+│   └── systemd
+│       └── system
+│           └── frpc.service
+└── usr
+    └── local
+        └── bin
+            └── frpc
+
+9 directories, 5 files
+
+~/Downloads$ cat frpc_0.61.0/DEBIAN/control 
+Package: frpc
+Version: 0.61.0
+Architecture: amd64
+Section: net
+Priority: optional
+Maintainer: Your Name <frp@example.com>
+Description: frp client for Linux
+ A fast reverse proxy client to help you expose a local server
+ behind a NAT or firewall to the Internet.
+~/Downloads$ cat frpc_0.61.0/DEBIAN/postinst 
+
+#!/bin/bash
+set -e
+
+# 设置权限
+chmod 755 /usr/local/bin/frpc
+chmod 644 /etc/frp/frpc.toml
+chmod 644 /etc/systemd/system/frpc.service
+
+# 重载systemd
+systemctl daemon-reload
+
+# 启用并启动服务
+systemctl enable frpc
+systemctl start frpc
+
+~/Downloads$ dpkg-deb --build frpc_0.61.0 frpc_0.61.0_amd64.deb
+dpkg-deb: building package 'frpc' in 'frpc_0.61.0_amd64.deb'.
+
+```
