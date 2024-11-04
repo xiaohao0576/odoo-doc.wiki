@@ -34,7 +34,7 @@ Wants=network-online.target
 
 [Service]
 Type = simple
-Restart=always
+Restart=on-failure
 RestartSec=5s
 ExecStart = /usr/local/bin/frpc -c /etc/frp/frpc.toml
 
