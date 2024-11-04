@@ -29,8 +29,8 @@ remotePort = 31020
 ```
 [Unit]
 Description = Frp Client
-After = network.target syslog.target
-Wants = network.target
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type = simple
