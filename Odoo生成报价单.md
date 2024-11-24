@@ -2,10 +2,10 @@
 record.ensure_one()
 order = record      # 取出报价单
 partner = order.partner_id  # 取出报价单上的客户
-item1 = order.order_line[0]
+company = partner.parent_id
 
 
-template = env['sign.template'].browse(2)   #通过id查找要使用的PDF模板
+template = env['sign.template'].browse(3)   #通过id查找要使用的PDF模板
 
 
 if not template:
@@ -26,56 +26,149 @@ request_item = sign_request.request_item_ids[0].sudo() # 需要用超级权限�
 item_values = []  #填空列表
 
 # 添加客户姓名
-item_values.append(Command.create({
-        'sign_item_id': 1,
+if company:
+    # 添加公司名称
+    item_values.append(Command.create({
+        'sign_item_id': 13,
+        'value': company.name
+    }))
+    
+    # 添加联系人名称
+    item_values.append(Command.create({
+        'sign_item_id': 14,
         'value': partner.name
+    }))
+
+    # 添加公司地址
+    item_values.append(Command.create({
+        'sign_item_id': 15,
+        'value': company.contact_address
+    }))
+else:
+    # 添加联系人名称
+    item_values.append(Command.create({
+        'sign_item_id': 14,
+        'value': partner.name
+    }))
+
+# 添加客户购买原因
+item_values.append(Command.create({
+        'sign_item_id': 16,
+        'value': order.x_purpose
     }))
 
 # 添加报价单号
 item_values.append(Command.create({
-        'sign_item_id': 5,
+        'sign_item_id': 17,
         'value': order.name
     }))
 
 # 添加报价日期
 item_values.append(Command.create({
-        'sign_item_id': 6,
+        'sign_item_id': 18,
         'value': order.create_date.strftime("%Y-%m-%d")
     }))
 
-# 添加产品描述
-item_values.append(Command.create({
-        'sign_item_id': 7,
-        'value': item1.name
-    }))
+#报价单明细行，第一行 ###########
+try:
 
-# 添加数量
-item_values.append(Command.create({
-        'sign_item_id': 8,
+    item = order.order_line[0]
+    # 添加产品描述
+    item_values.append(Command.create({
+        'sign_item_id': 20,
+        'value': item.name
+        }))
+
+    # 添加数量
+    item_values.append(Command.create({
+        'sign_item_id': 21,
         'value': "1"
-    }))
+        }))
 
-# 添加单价
-item_values.append(Command.create({
-        'sign_item_id': 9,
-        'value': item1.price_unit
-    }))
+    # 添加单价
+    item_values.append(Command.create({
+        'sign_item_id': 22,
+        'value': f'$ {item.price_unit}'
+        }))
 
-# 添加小计
-item_values.append(Command.create({
-        'sign_item_id': 10,
-        'value': item1.price_subtotal
-    }))
+    # 添加小计
+    item_values.append(Command.create({
+        'sign_item_id': 23,
+        'value': f'$ {item.price_subtotal}'
+        }))
+except:
+    pass
 
-# 添加总价
+#报价单明细行，第二行 ###########
+try:
+
+    item = order.order_line[1]
+    # 添加产品描述
+    item_values.append(Command.create({
+        'sign_item_id': 24,
+        'value': item.name
+        }))
+
+    # 添加数量
+    item_values.append(Command.create({
+        'sign_item_id': 25,
+        'value': "1"
+        }))
+
+    # 添加单价
+    item_values.append(Command.create({
+        'sign_item_id': 26,
+        'value': f'$ {item.price_unit}'
+        }))
+
+    # 添加小计
+    item_values.append(Command.create({
+        'sign_item_id': 27,
+        'value': f'$ {item.price_subtotal}'
+        }))
+except:
+    pass
+
+#报价单明细行，第三行 ###########
+try:
+
+    item = order.order_line[2]
+    # 添加产品描述
+    item_values.append(Command.create({
+        'sign_item_id': 28,
+        'value': item.name
+        }))
+
+    # 添加数量
+    item_values.append(Command.create({
+        'sign_item_id': 29,
+        'value': "1"
+        }))
+
+    # 添加单价
+    item_values.append(Command.create({
+        'sign_item_id': 30,
+        'value': f'$ {item.price_unit}'
+        }))
+
+    # 添加小计
+    item_values.append(Command.create({
+        'sign_item_id': 31,
+        'value': f'$ {item.price_subtotal}'
+        }))
+except:
+    pass
+
+
+# 添加税前总价
 item_values.append(Command.create({
-        'sign_item_id': 11,
+        'sign_item_id': 32,
         'value': order.amount_total
     }))
 
-# 添加总价
+# 添加税后总价
 item_values.append(Command.create({
-        'sign_item_id': 12,
+        'sign_item_id': 33,
         'value': order.amount_total
     }))    
 
