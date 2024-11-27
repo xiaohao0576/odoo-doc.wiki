@@ -6,7 +6,10 @@ sudo apt install -y playonlinux winbind
 必须是微软在2015年发布的原始安装包
 ```
 400822373c99182a558dc4ea4cc7f700  en_office_professional_plus_2016_x86_x64_dvd_6962141.iso
-文件大小2.3GB
+文件大小2.25GB
+
+96b5f9934ff532f51495f1d7fc587168  cn_office_professional_plus_2016_x86_x64_dvd_6969182.iso
+文件大小2.41GB
 ```
 
 安装脚本： Microsoft Office 2016 (method B)
