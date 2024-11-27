@@ -10,6 +10,7 @@ sudo apt install -y playonlinux winbind
 ```
 
 安装脚本： Microsoft Office 2016 (method B)
+
 https://www.playonlinux.com/en/app-4203-Microsoft_Office_2016_method_B.html#google_vignette
 
 安装的时候，选择 “Use a setupfile in my computer”
