@@ -39,6 +39,8 @@ https://www.playonlinux.com/en/app-4203-Microsoft_Office_2016_method_B.html#goog
 1. 点击"Run a .exe file in this virtual drive"（在此虚拟驱动器中运行.exe文件）
 1. 然后浏览并选择解压后的`KhmerUnicode2.0.1.exe`
 
+参考安装视频： https://www.youtube.com/watch?v=7aOMLWgATUk
+
 ### 安装额外的字体
 1. 在Wine配置窗口中浏览到 C:\Windows\Fonts
 1. 将字体文件复制到这个目录
