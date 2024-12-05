@@ -23,3 +23,22 @@ https://www.playonlinux.com/en/app-4203-Microsoft_Office_2016_method_B.html#goog
 点击下一步，直到安装完成
 
 安装后，需要激活，可以在淘宝购买激活码
+
+## 柬埔寨语言支持
+需要额外安装Khmer Unicode 2.0.1, 下载地址 https://www.nssf.gov.kh/download/khmer-unicode-installer-for-window-2/
+
+```
+16c9afca9b51a1e96521e7a04cc92a97  KhmerUnicode2.0.1.rar
+```
+
+### 安装步骤如下：
+在PlayOnLinux主界面中：
+1. 选择已安装的Office 2016
+1. 点击"Configure"（配置）按钮
+1. 在配置窗口中选择"Miscellaneous"（杂项）标签
+1. 点击"Run a .exe file in this virtual drive"（在此虚拟驱动器中运行.exe文件）
+1. 然后浏览并选择解压后的`KhmerUnicode2.0.1.exe`
+
+### 安装额外的字体
+1. 在Wine配置窗口中浏览到 C:\Windows\Fonts
+1. 将字体文件复制到这个目录
