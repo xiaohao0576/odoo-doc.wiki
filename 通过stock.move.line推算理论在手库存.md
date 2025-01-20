@@ -34,3 +34,54 @@ ORDER BY
 * 把所有的location_id 和 location_dest_id都更换为需要查询的库存地点
 * SML.DATE可以指定库存截至日期， 其实也可以指定开始日期，去查询一段时间的库存净变动
 * PP.ID可以过滤出指定的产品
+
+## 查询区间出入数量和净变动
+```sql
+SELECT
+	PP.ID AS PRODUCT_ID,
+	PP.BARCODE AS BARCODE,
+	COALESCE(
+		SUM(
+			CASE
+				WHEN SML.LOCATION_DEST_ID = 8 THEN SML.QUANTITY
+				ELSE 0
+			END
+		),
+		0
+	) AS QTY_IN, -- 入库数量
+	COALESCE(
+		SUM(
+			CASE
+				WHEN SML.LOCATION_ID = 8 THEN SML.QUANTITY
+				ELSE 0
+			END
+		),
+		0
+	) AS QTY_OUT, -- 出库数量
+	COALESCE(
+		SUM(
+			CASE
+				WHEN SML.LOCATION_DEST_ID = 8 THEN SML.QUANTITY
+				WHEN SML.LOCATION_ID = 8 THEN - SML.QUANTITY
+				ELSE 0
+			END
+		),
+		0
+	) AS QTY_NET_CHANGE -- 净变动
+FROM
+	PRODUCT_PRODUCT PP
+	LEFT JOIN STOCK_MOVE_LINE SML ON PP.ID = SML.PRODUCT_ID
+	AND SML.STATE = 'done'
+	AND (
+		SML.LOCATION_ID = 8
+		OR SML.LOCATION_DEST_ID = 8
+	)
+	AND SML.DATE >= '2024-01-01 00:00:00' -- 开始时间
+	AND SML.DATE <= '2025-12-31 23:59:59' -- 截止时间
+WHERE
+	PP.ID > 0
+GROUP BY
+	PP.ID
+ORDER BY
+	PP.ID;
+```
