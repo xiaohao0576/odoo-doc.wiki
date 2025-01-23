@@ -36,6 +36,7 @@ URL： `https://mydomain.odoo.com/pos-self/1?access_token=<TOKEN>`
 
 ## 后端处理逻辑
 后端http API主要有以下两个文件
+
 `addons/pos_self_order/controllers/self_entry.py`，[查看源码](https://github.com/odoo/odoo/blob/93c33c32df6ae592acb02c76db6e0f05d294beca/addons/pos_self_order/controllers/self_entry.py#L8)
 
 `addons/pos_self_order/controllers/orders.py`,[查看源码](https://github.com/odoo/odoo/blob/93c33c32df6ae592acb02c76db6e0f05d294beca/addons/pos_self_order/controllers/orders.py#L10)
