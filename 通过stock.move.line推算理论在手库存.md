@@ -1,3 +1,44 @@
+## 更新调拨时间
+如果是滞后生成的调拨单，stock_move和实际情况不一致，需要先把库存调拨时间调整到计划的时间
+
+stock_picking.SCHEDULED_DATE的时间和销售订单中的`date_order`时间是一样的，所以调整stock_move的时间就以这个为准
+
+```sql
+-- 1. 更新 stock_picking 表的 date 和 date_done
+UPDATE STOCK_PICKING
+SET
+	DATE = SCHEDULED_DATE,
+	DATE_DONE = SCHEDULED_DATE
+WHERE
+	SCHEDULED_DATE IS NOT NULL
+	AND CREATE_DATE > '2025-01-01'
+	AND PICKING_TYPE_ID = 2;
+
+-- 2. 更新 stock_move 表的 date
+UPDATE STOCK_MOVE SM
+SET
+	DATE = SP.SCHEDULED_DATE
+FROM
+	STOCK_PICKING SP
+WHERE
+	SM.PICKING_ID = SP.ID
+    AND SP.CREATE_DATE > '2025-01-01'
+	AND SP.SCHEDULED_DATE IS NOT NULL
+	AND SP.PICKING_TYPE_ID = 2;
+
+-- 3. 更新 stock_move_line 表的 date
+UPDATE STOCK_MOVE_LINE SML
+SET
+	DATE = SP.SCHEDULED_DATE
+FROM
+	STOCK_PICKING SP
+WHERE
+	SML.PICKING_ID = SP.ID
+	AND SP.CREATE_DATE > '2025-01-01'
+	AND SP.SCHEDULED_DATE IS NOT NULL
+	AND SP.PICKING_TYPE_ID = 2;
+```
+
 ```sql
 SELECT
 	PP.ID AS PRODUCT_ID,
