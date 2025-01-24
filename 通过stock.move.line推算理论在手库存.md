@@ -37,6 +37,16 @@ WHERE
 	AND SP.CREATE_DATE > '2025-01-01'
 	AND SP.SCHEDULED_DATE IS NOT NULL
 	AND SP.PICKING_TYPE_ID = 2;
+
+-- 4.更新stock_valuation_layer的创建日期
+UPDATE stock_valuation_layer svl
+SET
+	create_date = SM.DATE
+FROM
+	STOCK_move SM
+WHERE
+	svl.stock_move_id = sm.id
+	AND SM.DATE > '2025-01-01';
 ```
 
 ```sql
