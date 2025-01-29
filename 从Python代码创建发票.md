@@ -12,7 +12,7 @@ move_type的类型有以下几种
 
 复用`account.move.line`的`sequence`字段,类型是int,放入自定义模型订单行的id
 
-这样在不创建任何字段的情况下，可以发发票/账单和原始的单据建立关联，然后使用`_get_html_link()`和`message_post`在单据的备注说明中放入原始单据的超链接
+这样在不创建任何字段的情况下，可以在发票/账单和原始的单据建立关联，然后使用`_get_html_link()`和`message_post`在单据的备注说明中放入原始单据的超链接
 
 ## 创建发票的参考代码
 `_create_invoices`，[查看源码](https://github.com/odoo/odoo/blob/fa37cdabf5ecb0e9b51b5708c0c38c292e6e6238/addons/sale/models/sale_order.py#L1473)
