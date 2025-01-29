@@ -7,6 +7,13 @@ move_type的类型有以下几种
 * `in_invoice`代表账单
 * `in_refund`代表借项账单，即退货单
 
+## 字段复用
+复用`account.move`的`invoice_origin`字段，类型是char,放入自定义模型订单/订单行名称`model._name`
+
+复用`account.move.line`的`sequence`字段,类型是int,放入自定义模型订单行的id
+
+这样在不创建任何字段的情况下，可以发发票/账单和原始的单据建立关联，然后使用`_get_html_link()`和`message_post`在单据的备注说明中放入原始单据的超链接
+
 ## 创建发票的参考代码
 `_create_invoices`，[查看源码](https://github.com/odoo/odoo/blob/fa37cdabf5ecb0e9b51b5708c0c38c292e6e6238/addons/sale/models/sale_order.py#L1473)
 
