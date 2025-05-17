@@ -29,4 +29,5 @@ speed 38400 baud; rows 40; columns 130; line = 0;
 
 ```$ stty rows 40 cols 130```
 
-
+# 加密远程shell
+https://nasrallahbaadi.com/posts/Socat-Encrypted-reverse-shell/
