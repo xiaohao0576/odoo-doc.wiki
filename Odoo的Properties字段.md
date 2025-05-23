@@ -20,7 +20,7 @@ class HelpdeskTicket(models.Model):
     properties = fields.Properties('Properties', definition='team_id.ticket_properties',copy=True)
 ```
 
-最终的效果是，在Helpdesk的Ticket页面可以随意增加不用类型的属性，并且不会导致数据库中helpdesk数据表的字段增多。并且每个Helpdesk Team的属性字段又相互独立，每个Helpdesk Team都可以拥有不同的自定义字段。
+最终的效果是，在Helpdesk的Ticket页面可以随意增加不同类型的属性，并且不会导致数据库中helpdesk数据表的字段增多。并且每个Helpdesk Team的属性字段又相互独立，每个Helpdesk Team都可以拥有不同的自定义字段。
 
 第二个例子是`FleetVehicleModel`和`FleetVehicle`，代码如下
 ```python
