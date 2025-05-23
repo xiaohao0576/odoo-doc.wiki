@@ -7,4 +7,7 @@
 
 把check out的默认值设置为第二天的5点，UTC时间
 'default_x_studio_check_out_time':(datetime.datetime.now() + datetime.timedelta(days = 1)).strftime("%Y-%m-%d 05:00:00")
+
+把输日期默认设置为当天, 时区是+7区
+'default_x_processing_date':(datetime.datetime.now() + datetime.timedelta(hours = 7)).strftime("%Y-%m-%d")
 ```
