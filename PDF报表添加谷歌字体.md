@@ -9,3 +9,4 @@
 
 <img width="718" alt="image_2024-07-10_16-33-08" src="https://github.com/xiaohao0576/odoo-doc/assets/16377166/63dcfec3-10eb-4269-a3ab-57b9b9b39dd7">
 
+官方文档： https://www.odoo.com/documentation/18.0/developer/reference/backend/reports.html#custom-fonts
