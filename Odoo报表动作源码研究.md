@@ -78,7 +78,7 @@ _out, err = process.communicate()
 ```
 
 ## `_build_wkhtmltopdf_args`函数
-根据paperformat定义的页面规格，生成wkhtmltopdf需要的命令行参数
+根据paperformat定义的页面规格，生成wkhtmltopdf需要的命令行参数,点击[查看源码](https://github.com/odoo/odoo/blob/2ffd7fba6107b84f9608d3e8b27d3f70f3bcbc8d/odoo/addons/base/models/ir_actions_report.py#L286)
 
 ## 其它有用的函数
 1. `_run_wkhtmltoimage`函数可以把html转化成jpg或者png图片，点击[查看源码](https://github.com/odoo/odoo/blob/2ffd7fba6107b84f9608d3e8b27d3f70f3bcbc8d/odoo/addons/base/models/ir_actions_report.py#L456)
