@@ -93,6 +93,11 @@ pdf报告也是HTML页面，可以通过网址直接打开HTML页面或者PDF报
 
 https://www.odoo.com/documentation/18.0/developer/reference/backend/reports.html#reports-are-web-pages
 
+比如：
+https://mydomain.odoo.com/report/html/sale.report_saleorder_pro_forma/93
+https://mydomain.odoo.com/report/html/sale.report_saleorder_pro_forma/93
+
+
 点击[查看源码](https://github.com/odoo/odoo/blob/2ffd7fba6107b84f9608d3e8b27d3f70f3bcbc8d/addons/web/controllers/report.py#L23)
 ```
     @http.route([
