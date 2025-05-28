@@ -27,3 +27,57 @@
 * 如果报表类型是`qweb-pdf`,这个函数就会调用`_render_qweb_pdf`函数，点击[查看源码](https://github.com/odoo/odoo/blob/2ffd7fba6107b84f9608d3e8b27d3f70f3bcbc8d/odoo/addons/base/models/ir_actions_report.py#L1005)
 * 如果报表类型是`qweb-html`,这个函数就会调用`_render_qweb_html`函数
 * 如果报表类型是`qweb-text`,这个函数就会调用`_render_qweb_text`函数
+
+## _render_qweb_pdf函数
+这个函数会调用以下两个重要的函数，第一个函数是`_pre_render_qweb_pdf`，用于实际生成一组单页的pdf的内容。
+
+然后再调用`_merge_pdfs`函数，把单页的pdf组合成一个pdf文档，并返回二进制pdf内容
+
+## _pre_render_qweb_pdf函数
+这个函数主要是调用`_render_qweb_pdf_prepare_streams`
+
+## _render_qweb_pdf_prepare_streams函数
+1. 调用`_render_qweb_html`函数生成html
+2. 调用`_prepare_html`获得bodies, html_ids, header, footer, specific_paperformat_args
+3. 调用`_run_wkhtmltopdf`，把html网页转化为pdf文件
+```
+html = self.with_context(**additional_context)._render_qweb_html(report_ref, all_res_ids_wo_stream, data=data)[0]
+
+bodies, html_ids, header, footer, specific_paperformat_args = report_sudo.with_context(**additional_context)._prepare_html(html, report_model=report_sudo.model)
+```
+```
+            pdf_content = self._run_wkhtmltopdf(
+                bodies,
+                report_ref=report_ref,
+                header=header,
+                footer=footer,
+                landscape=self._context.get('landscape'),
+                specific_paperformat_args=specific_paperformat_args,
+                set_viewport_size=self._context.get('set_viewport_size'),
+            )
+```
+
+## _run_wkhtmltopdf函数
+1. 获取页面尺寸定义
+2. 调用`_build_wkhtmltopdf_args`函数，准备wkhtmltopdf的命令行参数
+3. 在子进程运行wkhtmltopdf命令
+```
+        paperformat_id = self._get_report(report_ref).get_paperformat() if report_ref else self.get_paperformat()
+
+        # Build the base command args for wkhtmltopdf bin
+        command_args = self._build_wkhtmltopdf_args(
+            paperformat_id,
+            landscape,
+            specific_paperformat_args=specific_paperformat_args,
+            set_viewport_size=set_viewport_size)
+```
+```
+wkhtmltopdf = [_get_wkhtmltopdf_bin()] + command_args + files_command_args + paths + [pdf_report_path]
+process = subprocess.Popen(wkhtmltopdf, stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8")
+_out, err = process.communicate()
+```
+
+## `_build_wkhtmltopdf_args`函数
+根据paperformat定义的页面规格，生成wkhtmltopdf需要的命令行参数
+
+
