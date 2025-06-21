@@ -114,7 +114,5 @@ if order:
     
     img = b64encode(images[0]).decode("utf-8")
     
-    order.write({'x_studio_orderlines': img})
-    
     action = {'img': img}
 ```
