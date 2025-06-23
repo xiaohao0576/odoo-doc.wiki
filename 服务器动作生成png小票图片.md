@@ -1,5 +1,19 @@
 
 ```
+# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
 html_body = '''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -69,7 +83,7 @@ html_body = '''<!DOCTYPE html>
 </head>
 <body>
     
-    <div><h2 style="text-align: center; font-size: 28px;">已下单菜品(Table <TABLE_NUMBER/>)</h2></div>
+    <div><h2 style="text-align: center; font-size: 28px;">下单菜品(Table <TABLE_NUMBER/>)</h2></div>
     <div class="page-container">
         <table>
             <thead>
@@ -90,7 +104,8 @@ html_body = '''<!DOCTYPE html>
 
 
 order_number = env.context.get("order_number","")
-order = env['pos.order'].search(domain=[("session_id.config_id", "=", 2),("tracking_number", "=", order_number)], order='id desc', limit=1)
+pos_id = env.context.get("pos_id", 0)
+order = env['pos.order'].search(domain=[("session_id.config_id", "=", pos_id),("tracking_number", "=", order_number)], order='id desc', limit=1)
 
 if order:
     tbody = ''
@@ -115,4 +130,79 @@ if order:
     img = b64encode(images[0]).decode("utf-8")
     
     action = {'img': img}
+```
+
+
+## 使用python脚本，调用以上服务器动作，获得png文件，并在本地打印
+
+```
+import sys
+import os
+import time
+import requests
+import base64
+import json
+
+def main():
+    if len(sys.argv) < 2:
+        print(f"用法: {sys.argv[0]} <三位订单编号>")
+        sys.exit(1)
+
+    order_number = sys.argv[1]
+    output_image = "/tmp/output_image.png"
+
+    # 删除旧的图片文件
+    if os.path.exists(output_image):
+        os.remove(output_image)
+
+    # 构造POST数据
+    payload = {
+        "jsonrpc": "2.0",
+        "method": "call",
+        "params": {
+            "service": "object",
+            "method": "execute_kw",
+            "args": [
+                "datang-erp-test26",
+                2,
+                "e343a__*****___yourapikey___*****___d64923",
+                "ir.actions.server",
+                "run",
+                [[1036]],
+                {"context": {"order_number": order_number, "pos_id": 2}}
+            ],
+            "kwargs": {}
+        },
+        "id": int(time.time()) 
+    }
+
+    headers = {'Content-Type': 'application/json'}
+    url = "https://datang-erp-test26.odoo.com/jsonrpc"
+
+    # 发送POST请求
+    response = requests.post(url, headers=headers, data=json.dumps(payload))
+    response.raise_for_status()
+    result = response.json()
+
+    # 提取图片并解码
+    img_base64 = result.get('result', {}).get('img')
+    if not img_base64:
+        print("未获取到图片数据")
+        sys.exit(1)
+
+    with open(output_image, "wb") as f:
+        f.write(base64.b64decode(img_base64))
+
+    # 第二个POST请求
+    print_url = "https://localhost.ip.hogantech.net:1443/eprint/png"
+    print_payload = {
+        "x_printer": "usb",
+        "x_url": f"file:{output_image}"
+    }
+
+    print_headers = {'Content-Type': 'application/json'}
+    requests.post(print_url, headers=print_headers, data=json.dumps(print_payload), verify=True)
+
+if __name__ == "__main__":
+    main()
 ```
