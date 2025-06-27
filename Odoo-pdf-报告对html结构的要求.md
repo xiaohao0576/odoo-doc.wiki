@@ -36,6 +36,7 @@ https://github.com/odoo/odoo/blob/61782d7163be2f6e277dba519bce5a059e788d57/odoo/
 ### 页眉 (Header)
 * 页眉内容应该包含在一个 <div> 或其他块级元素中，并带有 header 类。
 * 如果存在多个带有 header 类的元素，它们将被合并到一个 #minimal_layout_report_headers 的 div 中。
+* header内容，会放到`web.minimal_layout`的body中，渲染成一个完整的html文档，最终放到wkhtmltopdf的 `--header-html`后面
 ```
 <div class="header">
     <h1>报告标题</h1>
@@ -46,6 +47,7 @@ https://github.com/odoo/odoo/blob/61782d7163be2f6e277dba519bce5a059e788d57/odoo/
 ### 页脚 (Footer)
 * 页脚内容应该包含在一个 <div> 或其他块级元素中，并带有 footer 类。
 * 如果存在多个带有 footer 类的元素，它们将被合并到一个 #minimal_layout_report_footers 的 div 中。
+* footer内容，会放到`web.minimal_layout`的body中，渲染成一个完整的html文档，最终放到wkhtmltopdf的 `--footer-html`后面
 ```
 <div class="footer">
     <p>页码：<span class="page"></span> / <span class="topage"></span></p>
