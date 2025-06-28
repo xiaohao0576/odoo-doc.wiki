@@ -12,7 +12,7 @@
 
 <head>
   <meta charset="utf-8">
-  <title>A4</title>
+  <title>A4 Report</title>
 
   <!-- Normalize or reset CSS with your favorite library -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/7.0.0/normalize.min.css">
@@ -31,7 +31,7 @@
             background-position: center; /* 居中显示 */
 	    background-size: contain;
         }
-	    /* 绝对定位div样式 */
+	/* 绝对定位div样式 */
         .positioned-div {
             position: absolute; /* 绝对定位 */
 	    top: 40mm;
