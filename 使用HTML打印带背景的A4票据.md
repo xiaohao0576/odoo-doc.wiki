@@ -29,13 +29,13 @@
         .sheet  {
             background-image: url('0.png');
             background-position: center; /* 居中显示 */
-	        background-size: contain;
+	    background-size: contain;
         }
 	    /* 绝对定位div样式 */
         .positioned-div {
             position: absolute; /* 绝对定位 */
-	        top: 40mm;
-	        left: 20mm;
+	    top: 40mm;
+	    left: 20mm;
             width: 50mm; /* 示例宽度 */
             height: 30mm; /* 示例高度 */
             border: 2px solid red; /* 红色边框 */
