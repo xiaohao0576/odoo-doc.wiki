@@ -26,6 +26,12 @@
 	@page { 
 	    size: A4
 	}
+        
+        /* Add Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Hanuman:wght@100..900');
+        @import url('https://fonts.googleapis.com/css2?family=Moul');
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900');
+
         .sheet  {
             background-image: url('0.png');
             background-position: center; /* 居中显示 */
