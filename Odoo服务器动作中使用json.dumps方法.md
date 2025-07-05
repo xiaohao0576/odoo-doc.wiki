@@ -14,3 +14,5 @@ json_str = json_dumps(data, us)
 ```
 
 相关代码
+
+https://github.com/odoo/odoo/blob/121bbbf9958afd92e64b2c89cda6c34a8056dbef/odoo/fields.py#L3464-L3468
