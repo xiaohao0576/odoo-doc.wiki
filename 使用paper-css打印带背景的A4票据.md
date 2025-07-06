@@ -30,7 +30,7 @@
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900');
         
         .sheet  {
-            background-image: url('https://d2ctjms1d0nxe6.cloudfront.net/static/dr-accounting/invoice01.png');
+            background-image: url('https://d2cnxe6.cloudfront.net/static/dr-accounting/invoice01.png');
             background-position: center; /* 居中显示 */
             background-size: contain;
         }
