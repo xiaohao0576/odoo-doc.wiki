@@ -6,6 +6,23 @@
 ### 日期格式化
 `<t t-out="doc.date_order" t-options='{"widget": "date", "format": "YYYY-MM-dd"}'/>`
 
+
+### 通过服务器动作返回报表url action
+```
+# 使用生成器表达式将每个整数转换为字符串，然后用逗号连接
+ids = ",".join(map(str, records.ids))
+
+# 定义 URL
+url = 'https://dr--accounting.odoo.com/report/html/account.invoice_vat/' + ids
+
+# 创建 URL 动作
+action = {
+    'type': 'ir.actions.act_url',
+    'url': url,
+    'target': 'new'  # 在新的标签页中打开
+}
+```
+
 ### 表格中的文字保留空格或换行
 ```
         <table>
