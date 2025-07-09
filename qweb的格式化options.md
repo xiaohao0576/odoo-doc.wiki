@@ -5,3 +5,33 @@
 
 ### 日期格式化
 `<t t-out="doc.date_order" t-options='{"widget": "date", "format": "YYYY-MM-dd"}'/>`
+
+### 表格保留空格或换行
+```
+        <table>
+        <t t-set="index" t-value="0"/>
+        <t t-foreach="doc.order_line" t-as="line">
+            <t t-set="index" t-value="index + 1"/>
+            <tr>
+                <td style="width: 32px; color:white;">
+                     <span style="white-space: pre;">    <t t-out="index"/></span>
+                </td>
+                <td style="width: 310px;">
+                   <span style="white-space: pre-line;"> <t t-out="line.name"/></span>
+                </td> 
+                <td style="width: 56px;">
+                   <span style="white-space: pre;"> <t t-out="line.product_uom_qty" t-options="{'widget': 'float', 'precision': 2}"/></span>
+                </td>
+                <td style="width: 65px;">
+                    <span style="white-space: pre;"> <t t-out="line.product_uom.name"/></span>
+                </td>
+                <td style="width: 80px;">
+                    <span style="white-space: pre;"> <t t-out="line.price_unit" t-options="{'widget': 'float', 'precision': 2}"/></span>
+                </td>
+                <td style="width: auto;">
+                   <span style="white-space: pre;">  <t t-out="line.price_subtotal" t-options="{'widget': 'float', 'precision': 2}"/></span>
+                </td>
+            </tr>
+        </t>
+        </table>
+```
