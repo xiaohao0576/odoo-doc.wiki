@@ -13,7 +13,7 @@
 ids = ",".join(map(str, records.ids))
 
 # 定义 URL
-url = 'https://dr--accounting.odoo.com/report/html/account.invoice_vat/' + ids
+url = 'https://your-domain.odoo.com/report/html/report.name/' + ids
 
 # 创建 URL 动作
 action = {
