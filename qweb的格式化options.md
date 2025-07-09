@@ -6,7 +6,7 @@
 ### 日期格式化
 `<t t-out="doc.date_order" t-options='{"widget": "date", "format": "YYYY-MM-dd"}'/>`
 
-### 表格保留空格或换行
+### 表格中的文字保留空格或换行
 ```
         <table>
         <t t-set="index" t-value="0"/>
