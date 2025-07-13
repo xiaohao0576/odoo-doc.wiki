@@ -64,3 +64,17 @@ fetch('/web/dataset/call_kw', {
 .then(response => response.json()).then(data => console.log('Success:', data))
 .catch(error => console.error('Error:', error));
 ```
+
+
+## 使用POST方法调用后端的服务器动作
+odoo还有一个controller，允许调用服务器动作，并以json格式返回结果
+```
+    @route('/web/action/run', type='json', auth="user")
+    def run(self, action_id, context=None):
+        if context:
+            request.update_context(**context)
+        action = request.env['ir.actions.server'].browse([action_id])
+        result = action.run()
+        return clean_action(result, env=action.env) if result else False
+```
+https://github.com/odoo/odoo/blob/591c064b856e72a844b822d917572526ff1a57db/addons/web/controllers/action.py#L53-L59
