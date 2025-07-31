@@ -30,3 +30,30 @@ curl --location 'https://database_name.odoo.com/jsonrpc' \
     "id": 12121
 }'
 ```
+
+
+如果要从model读取数据，可以用下面的请求json
+
+```
+{
+  "jsonrpc": "2.0",
+  "method": "call",
+  "params": {
+    "service": "object",
+    "method": "execute_kw",
+    "args": [
+        "database_name",  
+        2,              
+        "02c04_api_key_bbab", 
+        "res.company",
+        "read",
+        [
+          [1],
+          ["name", "phone", "email","website","street","city"]
+        ],
+        "kwargs": {}
+    ]
+  },
+  "id": 87348734
+}
+```
