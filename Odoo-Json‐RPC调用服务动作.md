@@ -36,24 +36,33 @@ curl --location 'https://database_name.odoo.com/jsonrpc' \
 
 ```
 {
-  "jsonrpc": "2.0",
-  "method": "call",
-  "params": {
-    "service": "object",
-    "method": "execute_kw",
-    "args": [
-        "database_name",  
-        2,              
-        "02c04_api_key_bbab", 
-        "res.company",
-        "read",
-        [
-          [1],
-          ["name", "phone", "email","website","street","city"]
+    "jsonrpc": "2.0",
+    "method": "call",
+    "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+            "database",
+            2,
+            "02c04_api_key_c6fc9bbab",
+            "res.company",
+            "read",
+            [
+                [
+                    1
+                ],
+                [
+                    "name",
+                    "phone",
+                    "email",
+                    "website",
+                    "street",
+                    "city"
+                ]
+            ]   
         ],
         "kwargs": {}
-    ]
-  },
-  "id": 87348734
+    },
+    "id": 855132
 }
 ```
