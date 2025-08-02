@@ -50,8 +50,8 @@ def execute_kw(db, uid, obj, method, args, kw=None):
 1. 当service取值object的时候, args是一个数组，传递后的参数名称又变成了parms, 前三个位置参数一定是 db, uid, passwd
 1. 第四个参数是 obj的名字，比如`res.partner`
 1. 第五个参数是obj里面的公开方法，比如`read`
-1. 第6个参数是一个数组， args，传递给上面的方法的
-1. 第7个参数可选，是一个字典，表示命名参数
+1. 第6个参数是一个数组，传递给上面的方法的位置参数
+1. 第7个参数可选，是一个字典，表示命名参数， 可以传递context，这个context也能在服务器动作中获取
 
 ```
 def dispatch(method, params):
