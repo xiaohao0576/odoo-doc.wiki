@@ -40,7 +40,14 @@ https://github.com/odoo/odoo/blob/62d05a7a942ca344ca8ad02bc27ec58a565cab75/odoo/
 ```
 
 ## service取值object
-1. 当service取值object的时候, params是一个数组，前三个位置参数一定是 db, uid, passwd
+
+当service取值object的时候， method固定为`execute_kw`， 代码如下
+```
+def execute_kw(db, uid, obj, method, args, kw=None):
+    return execute(db, uid, obj, method, *args, **kw or {})
+```
+
+1. 当service取值object的时候, args是一个数组，传递后的参数名称又变成了parms, 前三个位置参数一定是 db, uid, passwd
 1. 第四个参数是 obj的名字，比如`res.partner`
 1. 第五个参数是obj里面的公开方法，比如`read`
 1. 第6个参数是一个数组， args，传递给上面的方法的
@@ -63,11 +70,7 @@ def dispatch(method, params):
             raise NameError("Method not available %s" % method)
     return res
 ```
-当service取值object的时候， method固定为`execute_kw`， 代码如下
-```
-def execute_kw(db, uid, obj, method, args, kw=None):
-    return execute(db, uid, obj, method, *args, **kw or {})
-```
+
 
 参考链接： https://github.com/odoo/odoo/blob/62d05a7a942ca344ca8ad02bc27ec58a565cab75/odoo/service/model.py#L47
 
@@ -88,4 +91,29 @@ def execute_kw(db, uid, obj, method, args, kw=None):
             response['result'] = result
 
         return self.request.make_json_response(response)
+```
+
+## 示例payload
+```
+curl --location 'https://database_name.odoo.com/jsonrpc' \
+--header 'Content-Type: application/json' \
+--data '{
+    "jsonrpc": "2.0",
+    "method": "call",
+    "params": {
+        "service": "object",
+        "method": "execute_kw",
+        "args": [
+            "database_name",  
+            6,              
+            "79a46api_key787dsfs",      
+            "ir.actions.server",    
+            "run",                  
+            [[1105]],
+            {"context": {"lang": "zh_CN","chat_id": "777766666"}}  
+        ],
+        "kwargs": {}
+    },
+    "id": 12121
+}'
 ```
