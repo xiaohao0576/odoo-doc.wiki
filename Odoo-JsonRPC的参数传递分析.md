@@ -74,6 +74,41 @@ def dispatch(method, params):
 
 参考链接： https://github.com/odoo/odoo/blob/62d05a7a942ca344ca8ad02bc27ec58a565cab75/odoo/service/model.py#L47
 
+## 最终调用 call_kw函数
+```
+def call_kw(model, name, args, kwargs):
+    """ Invoke the given method ``name`` on the recordset ``model``. """
+    method = getattr(model, name, None)
+    if not method:
+        raise AttributeError(f"The method '{name}' does not exist on the model '{model._name}'")
+    api = getattr(method, '_api', None)
+
+    if api:
+        # @api.model, @api.model_create -> no ids
+        recs = model
+    else:  # 如果方法没有用@api.model ， @api.model_create装饰， 就把args第一个参数作为record的ids， 比如下面例子中调用服务器动作的run方法
+        ids, args = args[0], args[1:]
+        recs = model.browse(ids)
+
+    # altering kwargs is a cause of errors, for instance when retrying a request
+    # after a serialization error: the retry is done without context!
+    # kwargs里面的context对象，会被单独取出来，作为records的context字典
+    kwargs = dict(kwargs)
+    context = kwargs.pop('context', None) or {}
+    recs = recs.with_context(context)
+
+    _logger.debug("call %s.%s(%s)", recs, method.__name__, Params(args, kwargs))
+    result = getattr(recs, name)(*args, **kwargs)
+    if api == "model_create":
+        # special case for method 'create'
+        result = result.id if isinstance(args[0], Mapping) else result.ids
+    else:
+        result = downgrade(method, result, recs, args, kwargs)
+
+    return result
+```
+源码链接： https://github.com/odoo/odoo/blob/7fc2cf32e5f6d1699ed17ef832eec4e9b2679358/odoo/api.py#L514
+
 ## 返回值
 如果没有错误，返回值如下
 `response = {'jsonrpc': '2.0', 'id': self.request_id, 'result':{}}`
