@@ -6,6 +6,14 @@
 ### 日期格式化
 `<t t-out="doc.date_order" t-options='{"widget": "date", "format": "YYYY-MM-dd"}'/>`
 
+### 打印当前时间
+```
+<span>
+   <t t-set="now" t-value="datetime.datetime.now()"/>
+   <t t-esc="context_timestamp(now).strftime('%Y-%m-%d %H:%M:%S')"/>
+</span>
+```
+
 
 ### 通过服务器动作返回报表url action
 ```
