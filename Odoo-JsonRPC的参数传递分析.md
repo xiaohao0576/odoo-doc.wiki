@@ -129,6 +129,8 @@ def call_kw(model, name, args, kwargs):
 ```
 
 ## 示例payload
+
+### 运行服务器动作
 ```
 curl --location 'https://database_name.odoo.com/jsonrpc' \
 --header 'Content-Type: application/json' \
@@ -151,4 +153,26 @@ curl --location 'https://database_name.odoo.com/jsonrpc' \
     },
     "id": 12121
 }'
+```
+
+### 搜索并读取联系人信息
+```
+{
+  "jsonrpc": "2.0",
+  "method": "call",
+  "params": {
+    "service": "object",
+    "method": "execute_kw",
+    "args": [
+      "fient",
+      6,
+      "5eced3a48f8319c1f93f5f036891d9530cb8c4d4",
+      "res.partner",
+      "search_read",
+      [[["create_date", ">", "2025-09-10 01:33:35"]]],
+      {"fields": ["name", "x_studio_tg_chat_id", "x_manychat_id","x_wechat_id"]}
+    ]
+  },
+  "id": 1
+}
 ```
