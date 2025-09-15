@@ -164,15 +164,17 @@ curl --location 'https://database_name.odoo.com/jsonrpc' \
     "service": "object",
     "method": "execute_kw",
     "args": [
-      "fient",
-      6,
-      "5eced3a48f8319c1f93f5f036891d9530cb8c4d4",
+      "database_name",
+      2,
+      "5eced3a48key_91d9530cb8c4d4",
       "res.partner",
       "search_read",
       [[["create_date", ">", "2025-09-10 01:33:35"]]],
-      {"fields": ["name", "x_studio_tg_chat_id", "x_manychat_id","x_wechat_id"]}
+      {"fields": ["name", "phone", "email"]}
     ]
   },
   "id": 1
 }
 ```
+
+注意： json中的domain表达式，小括号要变成中括号。 字段名称必须使用双引号，不能使用单引号
