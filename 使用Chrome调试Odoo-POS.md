@@ -10,3 +10,5 @@ Odoo的POS模块是一个纯前端的网页应用，所以使用Chrome开发者�
 
 * 获取当前订单
 `window.posmodel.getOrder()`
+* 获取POS的所有模型 `window.posmodel.models`
+* 获取POS中所有的商品信息`posmodel.models['product.product'].records`
