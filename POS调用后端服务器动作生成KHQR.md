@@ -6,10 +6,12 @@
 ```
 bank = record.journal_id.bank_account_id
 currency = env.company.currency_id
+merchant_name = bank.partner_id.name
+amount = env.context['amount']
     
 khqr_params = {
     'qr_method':'emv_qr', 
-    'amount': env.context['amount'], 
+    'amount': amount, 
     'currency': currency, 
     'debtor_partner': False, 
     'free_communication':'', 
@@ -31,8 +33,18 @@ qr_params = {
 khqr_code = env['ir.actions.report'].barcode(**qr_params)
 
 khqr_url = 'data:image/png;base64,' + b64encode(khqr_code).decode()
-    
+
+formatted_amount = amount
+
+if currency.name == 'USD':
+    formatted_amount = f'$ {amount:,.2f}'
+
+if currency.name == 'KHR':
+    formatted_amount = f'៛ {amount:,.0f}'
+
 action = {
+    'merchant_name': merchant_name,
+    'formatted_amount': formatted_amount,
     'khqr_value': khqr_value,
     'khqr_url' : khqr_url
 }
