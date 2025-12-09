@@ -48,5 +48,5 @@ bakong_action = await posmodel.data.orm.rpc('/web/action/load',{'action_id':'bak
 
 ```
 pm = window.posmodel.getOrder().payment_ids[0]
-await posmodel.data.orm.rpc('/web/action/run',{'action_id':562, 'context':{'active_model':'pos.payment.method','active_id': pm.payment_method_id.id, 'amount':pm.amount}})
+await posmodel.data.orm.rpc('/web/action/run',{'action_id':bakong_action.id, 'context':{'active_model':'pos.payment.method','active_id': pm.payment_method_id.id, 'amount':pm.amount}})
 ```
