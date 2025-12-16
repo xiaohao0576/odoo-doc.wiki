@@ -7,6 +7,8 @@
 1. 设置按开机按钮时，询问关机
 1. 在`/etc/hosts`中添加`127.0.0.1    localhost.ip.hogantech.net`
 1. 设置keyring密码为空
+1. 设置root账号的密码
+1. 安装`socat`软件，用于临时反弹远程shell连接
 
 # 安装软件
 1. 安装anydesk远程控制
@@ -14,3 +16,13 @@
 1. 安装Telegram到桌面
 1. 安装微信到桌面
 1. 安装epos程序
+
+# 克隆之前的系统清理工作
+1. 清除Chrome浏览器的历史浏览器记录
+1. 删除anydesk的ID，删除命令如下
+```
+sudo systemctl stop anydesk.service
+sudo rm -fr /etc/anydesk/
+sudo rm -fr /home/pos/.anydesk/
+# 在克隆之前，不要再手动启动anydesk了
+```
