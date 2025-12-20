@@ -11,7 +11,12 @@ const rpc = app.env.services.rpc;
 const http = app.env.services.http;
 
 const action = app.env.services.action;
+
+const notify = app.env.services.notification;
 ```
 
 # action服务中的有用的方法
 loadAction, doAction
+
+# 在页面显示提醒消息
+`app.env.services.notification.add("操作成功", { type: "success", title: "提示", sticky: false });`
