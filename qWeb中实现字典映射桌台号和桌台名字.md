@@ -16,3 +16,16 @@
     </t>
 </div>
 ```
+
+## 对于厨房订单的标题翻译，也可以用类似的方案
+```xml
+<!--定义桌标题和自定义标题之间的映射关系-->
+<t t-set="titles" t-value="{'新建':'+++ 加菜单 ថ្មី +++','已取消':'XXX 退菜单 បោះបង់ XXX','备注更新':'备注更新'}" />
+<t t-set="title" t-value="changes['title']" />
+<div class="text-large text-center">
+    <t t-if="title in titles">
+        <t t-esc="titles[title]"/>
+    </t>
+</div>
+```
+
