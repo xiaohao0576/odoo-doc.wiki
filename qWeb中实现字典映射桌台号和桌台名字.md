@@ -4,7 +4,7 @@
 
 ```xml
 <!--定义桌台号和桌台名称之间的映射关系-->
-<t t-set="tables" t-value="{'123':'A-飞龙','456':'B-潜龙','789':'C-双龙'}" />
+<t t-set="tables" t-value="{'123':'A-飞龙','456':'B-潜龙','789':'C-双龙','101':'外卖-1','102':'外卖-2','103':'外卖-3','104':'外卖-4'}" />
 <t t-set="tname" t-value="extra_data['table_name']" />
 <div class="text-huge text-center">
     桌台：
