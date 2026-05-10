@@ -26,3 +26,5 @@ else:
 
 response = request.make_json_response(response_data)
 ```
+
+下次POST的时候，把 获得的 csrf_token 放到post表单的 csrf_token字段里面
