@@ -17,3 +17,13 @@
 ```
 odoo-bin db --config /path/to/odoo.conf duplicate --force old_db new_db
 ```
+
+## 重命名数据库
+```
+./odoo-bin db --config /path/to/odoo.conf rename old_db new_db
+```
+
+## 删除数据库
+```
+./odoo-bin db --config /path/to/odoo.conf drop mydb
+```
