@@ -10,7 +10,7 @@
 * 前端的数据生成入口在： addons/point_of_sale/static/src/app/utils/printer/generate_printer_data.js
 * 后端的数据生成入口在： addons/point_of_sale/receipt/pos_order_receipt.py
 * 在写qWeb定位节点的时候，使用xpath是最灵活的，但不是唯一的选择，还可以使用field或者用tag名定位，见文件： odoo/tools/template_inheritance.py ， 具体函数： `def locate_node(arch, spec):`
-* 在后端的qweb中，可以使用`quote_plus`, `image_data_uri`等函数，但前端js环境不能使用这些函数。见源文件： odoo/addons/base/models/ir_qweb.py ， 具体函数： `def _prepare_environment(self, values):`
+* 在后端的qweb中，可以使用`request`,`json`,`quote_plus`, `image_data_uri`等对象，但前端js环境不能使用这些函数。见源文件： odoo/addons/base/models/ir_qweb.py ， 具体函数： `def _prepare_environment(self, values):`
 
 ## locate_node函数源码
 ```python
