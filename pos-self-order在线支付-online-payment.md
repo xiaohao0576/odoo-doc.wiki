@@ -52,6 +52,7 @@ window.open(onlinePaymentUrl, "_self");
         return `${baseUrl}/pos/pay/${order_id}?access_token=${order_access_token}&exit_route=${exit}`;
     },
 ```
+getOnlinePaymentUrl 的 exit_route 设计是回跳自助点餐上下文的关键
 
 ## 跳转到pos支付页面
 搜索关键词：`def pos_order_pay(self, pos_order_id, access_token=None, exit_route=None):`
@@ -100,16 +101,22 @@ window.open(onlinePaymentUrl, "_self");
 ## 三种支付流程
 Odoo当前支持三种类型的支付流程，分别是 `redirect`, `direct`和 `token`
 
+pos_order_pay_transaction 对 flow 有强校验，只允许 redirect/direct/token
+
+源码： addons/pos_online_payment/controllers/payment_portal.py   第226行
+
+pos_order_pay_transaction 未登录用户禁止 tokenization 和 token flow，这个是业务安全边界
+
 ## 后端_send_api_request函数
 和第三方支付网状的交互，最终都会通过 `_send_api_request`来发出
 
-这个方法，三种支付流程都会用到
+这个方法，标准实现里三种 flow 都可能用到
 
 文件位置 `addons/payment/models/payment_provider.py`
 
 搜索关键字： `def _send_api_request(`
 
-## redirect flow专用方法
+## redirect + validation flow专用方法
 `_get_specific_rendering_values` 和 `_get_redirect_form_view` 这两个方法是redirect flow专用的方法
 
 用于获取qWeb xml和表单数据，最终渲染成 `redirect_form_html` 返回给前端，通过hidden form的方式自动提交给第三方支付网关
