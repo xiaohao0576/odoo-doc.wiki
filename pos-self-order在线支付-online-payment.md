@@ -97,65 +97,23 @@ window.open(onlinePaymentUrl, "_self");
 
 作用： 这个js文件，处理前端所有的用户交互和支付逻辑
 
+## 三种支付流程
+Odoo当前支持三种类型的支付流程，分别是 `redirect`, `direct`和 `token`
+
 ## 后端_send_api_request函数
 和第三方支付网状的交互，最终都会通过 `_send_api_request`来发出
+
+这个方法，三种支付流程都会用到
 
 文件位置 `addons/payment/models/payment_provider.py`
 
 搜索关键字： `def _send_api_request(`
 
-## payment provider需要重写的函数
-### 真正“必须有”的实现（最小可用）
+## redirect flow专用方法
+`_get_specific_rendering_values` 和 `_get_redirect_form_view` 这两个方法是redirect flow专用的方法
 
-交易状态落库函数
-你必须在 provider 的 transaction 继承里实现 _apply_updates，把 ABA 返回状态映射到 Odoo 的 pending/done/cancel/error。
-参考基类在 payment_transaction.py
+用于获取qWeb xml和表单数据，最终渲染成 `redirect_form_html` 返回给前端，通过hidden form的方式自动提交给第三方支付网关
 
-外部回调入口
-你必须有 provider controller 路由接收 ABA 回调/通知，并调用 transaction._process(provider_code, payment_data)。
-否则异步通知无法进系统，订单无法自动完成。
-参考框架入口在 payment_transaction.py
-
-发起支付的入口（二选一，取决于方案）
-
-Redirect/KHQR/Hosted Checkout 方案：
-你必须实现 _get_specific_rendering_values，并提供 redirect form template（含 action + hidden fields），让前端 submit 后跳转到 ABA。
-Direct API 方案：
-你必须实现 _send_payment_request（或 direct 流相关逻辑），在后端发起网关请求。
-### 基于 _send_api_request 看，通常也必须重写的函数
-这些是“你一旦调用 _send_api_request，基本就要实现”的：
-
-_build_request_url
-默认返回空字符串，实际一定要重写。
-
-_build_request_headers
-多数网关都需要签名、Content-Type、API key 等，通常必须重写。
-
-_build_request_auth
-如果 ABA 用 Basic/Auth tuple，这个要重写；如果全在 header，可不重写。
-
-_parse_response_content
-默认按 JSON 解析；如果 ABA 返回结构特殊，必须重写。
-
-_parse_response_error
-为了给用户/日志可读错误，通常要重写。
-
-这些都在 payment_provider.py
-
-### 高概率还要重写（不写容易出问题）
-
-_extract_reference
-如果 ABA 回调里的参考号字段不是 reference，需要重写提取逻辑。
-位置在 payment_transaction.py
-
-_extract_amount_data
-成功状态下 Odoo 会做金额校验，不实现会导致校验异常或失败。
-位置在 payment_transaction.py
-
-_get_specific_processing_values
-如果前端 direct flow 需要 client_secret、payment_intent_id、checkout_token 等，通常要重写。
-位置在 payment_transaction.py
-
-_extract_token_values
-如果要支持绑卡/tokenization 才需要。
+## token flow专用方法
+`_charge_with_token` 和 `_send_payment_request` 这两个方法是 token flow专用的方法
  
