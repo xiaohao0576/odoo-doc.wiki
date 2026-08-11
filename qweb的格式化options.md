@@ -8,10 +8,7 @@
 
 ### 打印当前时间
 ```
-<span>
-   <t t-set="now" t-value="datetime.datetime.now()"/>
-   <t t-esc="context_timestamp(now).strftime('%Y-%m-%d %H:%M:%S')"/>
-</span>
+<span t-out="context_timestamp(datetime.datetime.utcnow()).strftime('%Y-%m-%d %H:%M:%S')"/>
 ```
 
 
