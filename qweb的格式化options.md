@@ -3,6 +3,10 @@
 
 `<span t-out="doc.amount_total" t-options="{'widget': 'float', 'precision': 2}"/>`
 
+最多保留三位小数，整数时没有小数
+
+`<span t-out="('%.3f' % (line.price_unit or 0.0)).rstrip('0').rstrip('.')"/>`
+
 ### 日期格式化
 `<t t-out="doc.date_order" t-options='{"widget": "date", "format": "YYYY-MM-dd"}'/>`
 
