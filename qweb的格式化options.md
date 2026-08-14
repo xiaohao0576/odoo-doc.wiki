@@ -16,6 +16,15 @@
 ```
 
 
+### 在每页放上页码
+
+```
+<div name="pager" t-if="report_type == 'pdf'">
+    Page: <span class="page"/> / <span class="topage"/>
+</div>
+```
+
+
 ### 通过服务器动作返回报表url action
 ```
 # 使用生成器表达式将每个整数转换为字符串，然后用逗号连接
