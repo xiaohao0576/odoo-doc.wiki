@@ -7,6 +7,9 @@
 
 `<span t-out="('%.3f' % (line.price_unit or 0.0)).rstrip('0').rstrip('.')"/>`
 
+去掉小数后的0和小数点，并且设置为人类容易阅读的方式
+`<span t-field="o.amount_total" t-options='{"hide_trailing_zeros":true,"human_readable":true}'/>`
+
 ### 日期格式化
 `<t t-out="doc.date_order" t-options='{"widget": "date", "format": "YYYY-MM-dd"}'/>`
 
