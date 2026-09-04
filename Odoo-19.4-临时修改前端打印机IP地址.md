@@ -43,3 +43,18 @@ console.table(tp.printers.map(p => ({
   id: p.id, name: p.name, use_type: p.use_type, printer_ip: p.printer_ip, use_lna: p.use_lna
 })));
 ```
+
+## 精简命令，直接修改
+```javascript
+const allLoaded = posmodel.models["pos.printer"].getAll();  
+const newIp = "192.168.0.1";
+const newUseLna = false;
+tp.printers.forEach(p => {
+  p.printer_ip = newIp;
+  p.use_lna = newUseLna;
+});
+await tp.initPrinters();
+console.table(tp.printers.map(p => ({
+  id: p.id, name: p.name, use_type: p.use_type, printer_ip: p.printer_ip, use_lna: p.use_lna
+})));
+```
