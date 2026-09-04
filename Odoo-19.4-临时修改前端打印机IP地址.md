@@ -46,8 +46,8 @@ console.table(tp.printers.map(p => ({
 
 ## 精简命令，直接修改
 ```javascript
-const allLoaded = posmodel.models["pos.printer"].getAll();  
-const newIp = "192.168.0.1";
+const tp = posmodel.ticketPrinter;
+const newIp = "tg855.hogantech.net/644909540";
 const newUseLna = false;
 tp.printers.forEach(p => {
   p.printer_ip = newIp;
