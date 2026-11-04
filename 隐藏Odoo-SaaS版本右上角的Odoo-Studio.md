@@ -10,4 +10,4 @@
 修改后的代码： `isDisplayed: () => false,`
 
 
-可以按上面的思路，做成一个imported module，上传安装到Odoo SaaS版本
+可以按上面的思路，做成一个importable module，上传安装到Odoo SaaS版本
