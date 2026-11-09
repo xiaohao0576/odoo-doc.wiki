@@ -1,3 +1,5 @@
+
+[hide_studio_promotion.zip](https://github.com/user-attachments/files/34564673/hide_studio_promotion.zip)
 如果Odoo使用的是One APP Free Plan， 右上角也会显示Odoo Studio的图标，如果不小心点击到，就会变成需要付费的版本。
 
 如果是普通用户，非管理员，右上角默认也是不显示Odoo Studio的图标的，下面的操作是要针对管理员也不显示这个按钮。
