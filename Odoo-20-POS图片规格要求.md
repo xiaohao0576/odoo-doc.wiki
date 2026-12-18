@@ -30,3 +30,6 @@
 
 ## 如果我没有提供原图，请先询问我产品是什么、是否有参考图，以及需要什么背景，再开始生成。
 ```
+
+# 图片说明
+<img width="2304" height="1728" alt="Gemini_Generated_Image_c808b2ddde0d56f4" src="https://github.com/user-attachments/assets/eae9ad25-9c6c-4670-8877-b048f5ebade8" />
