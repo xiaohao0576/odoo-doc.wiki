@@ -32,4 +32,4 @@
 ```
 
 # 图片说明
-<img width="2304" height="1728" alt="Gemini_Generated_Image_c808b2ddde0d56f4" src="https://github.com/user-attachments/assets/eae9ad25-9c6c-4670-8877-b048f5ebade8" />
+<img width="1024" alt="Gemini_Generated_Image_c808b2ddde0d56f4" src="https://github.com/user-attachments/assets/eae9ad25-9c6c-4670-8877-b048f5ebade8" />
